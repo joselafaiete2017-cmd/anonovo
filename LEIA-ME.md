@@ -4,10 +4,9 @@
 Abra **mensagem.js** e troque `[ESCREVA AQUI SUA MENSAGEM DE ANO NOVO]` pelo seu texto.
 
 ## Publicar no GitHub Pages
-1. Copie esta pasta inteira (`ano-novo`) para dentro do seu repositório.
-2. Faça commit e push.
-3. Em *Settings → Pages*, publique a partir do ramo principal (se ainda não estiver ativo).
-4. O endereço será `https://SEU-USUARIO.github.io/SEU-REPOSITORIO/ano-novo/`
+1. Faça commit e push dos arquivos desta página.
+2. Em *Settings → Pages*, publique a partir do ramo principal (se ainda não estiver ativo).
+3. O endereço será `https://SEU-USUARIO.github.io/SEU-REPOSITORIO/`
 
 ## Testar antes de enviar
 - O agitar só funciona em endereço **https** (o do GitHub Pages serve), não abrindo o arquivo direto.
