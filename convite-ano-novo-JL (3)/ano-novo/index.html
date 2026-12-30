@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050403">
+<title>Um brinde ao Ano Novo — JL</title>
+<meta name="description" content="Um novo ano merece um brinde especial...">
+<meta property="og:title" content="Um brinde ao Ano Novo — JL">
+<meta property="og:description" content="Um novo ano merece um brinde especial...">
+<meta property="og:type" content="website">
+<!-- Prévia do WhatsApp (se mudar de repositório, ajuste as duas linhas abaixo) -->
+<meta property="og:url" content="https://joselafaiete2017-cmd.github.io/feliznataljl/ano-novo/">
+<meta property="og:image" content="https://joselafaiete2017-cmd.github.io/feliznataljl/ano-novo/assets/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23070503' stroke='%23d4af5f' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='serif' font-size='13' fill='%23e8cd88'%3EJL%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/garrafa.webp" as="image">
+<link rel="preload" href="assets/capsula.webp" as="image">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="fundo" aria-hidden="true"></canvas>
+
+<button id="som" type="button">🔈 Ativar som</button>
+
+<main id="palco">
+  <p class="chamada">Um novo ano merece um brinde especial...</p>
+  <p class="contagem" hidden></p>
+
+  <div class="altar">
+    <button id="garrafa" type="button" aria-label="Estourar a garrafa de champanhe e revelar a mensagem">
+      <span class="corpo">
+        <img id="img-garrafa" src="assets/garrafa.webp" width="600" height="1920" alt="" draggable="false">
+        <img id="img-capsula" src="assets/capsula.webp" width="600" height="1920" alt="" draggable="false">
+        <i class="reflexo"></i>
+      </span>
+    </button>
+  </div>
+
+  <div class="rodape">
+    <p class="instrucao">Toque na garrafa ou agite seu celular para celebrar!</p>
+    <button id="permitir" type="button" hidden>Ativar o brinde ao agitar</button>
+    <p id="aviso" role="status"></p>
+  </div>
+</main>
+
+<section id="revelacao" hidden>
+  <div class="cartao">
+    <h1 class="entra" tabindex="-1"><span>Feliz</span> <span>Ano Novo!</span></h1>
+    <div class="filete entra" aria-hidden="true"><span></span></div>
+    <p id="mensagem" class="entra"></p>
+    <div class="filete entra" aria-hidden="true"><span></span></div>
+    <p class="final">Que venha um novo ano, repleto de motivos para brindar!</p>
+    <div class="carimbo"><img id="assinatura" src="assets/sinete.webp" width="360" height="335" alt="Sinete JL" draggable="false"></div>
+    <p class="contagem" hidden></p>
+  </div>
+</section>
+
+<canvas id="espuma" aria-hidden="true"></canvas>
+<canvas id="efeitos" aria-hidden="true"></canvas>
+<div id="clarao" aria-hidden="true"></div>
+
+<noscript><p class="sem-js">Ative o JavaScript do navegador para abrir este convite.</p></noscript>
+
+<script src="mensagem.js"></script>
+<script src="espuma.js"></script>
+<script src="som.js"></script>
+<script src="convite.js"></script>
+</body>
+</html>
