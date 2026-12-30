@@ -274,7 +274,25 @@
       if (espuma.canvas) espuma.canvas.id = "espuma";
     } catch (e) { console.warn(e); encerrarDeVez(); }
   }
-  botao.addEventListener("click", estourar);
+  botao.addEventListener("click", function () {
+    /* iPhone: pedir autorização no mesmo toque também autoriza agitar depois */
+    var DM = window.DeviceMotionEvent;
+    if (DM && typeof DM.requestPermission === "function" && !botao.dataset.sensorSolicitado) {
+      botao.dataset.sensorSolicitado = "1";
+      try {
+        DM.requestPermission().then(function (r) {
+          permitir.hidden = true;
+          if (r === "granted") {
+            addEventListener("devicemotion", aoMover);
+            aviso.textContent = "Sensor ativo para próximas celebrações.";
+          } else {
+            aviso.textContent = "Sem problema: toque na garrafa para celebrar.";
+          }
+        }).catch(function () {});
+      } catch (e) {}
+    }
+    estourar();
+  });
 
   /* ---------- agitar o celular ---------- */
   var picos = [], ultimoPico = 0, grav = null;
@@ -291,13 +309,15 @@
     }
     permitir.hidden = true;            /* o sensor já está respondendo */
     var forca = Math.hypot(v[0], v[1], v[2]), agora = Date.now();
-    if (forca < 13 || agora - ultimoPico < 90) return;
+    /* sensores diferentes usam escalas e sinais ligeiramente diferentes */
+    if (forca < 8 || agora - ultimoPico < 150) return;
     ultimoPico = agora;
-    picos = picos.filter(function (p) { return agora - p.t < 1100; });
-    /* só conta quando o sentido se inverte: um solavanco ou queda não dispara */
+    picos = picos.filter(function (p) { return agora - p.t < 1400; });
+    /* aceita o pico forte ou a inversão do movimento: evita disparar por queda */
     var ant = picos[picos.length - 1];
-    if (!ant || ant.v[0] * v[0] + ant.v[1] * v[1] + ant.v[2] * v[2] < 0) picos.push({ t: agora, v: v });
-    if (picos.length >= 3) estourar();
+    var inversao = !ant || ant.v[0] * v[0] + ant.v[1] * v[1] + ant.v[2] * v[2] < 0;
+    if (inversao || forca >= 14) picos.push({ t: agora, v: v });
+    if (picos.length >= 2) estourar();
   }
 
   (function prepararSensor() {
